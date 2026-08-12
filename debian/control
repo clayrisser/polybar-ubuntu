@@ -1,0 +1,62 @@
+Source: polybar
+Section: x11
+Priority: optional
+Maintainer: Clay Risser <clay@clayrisser.com>
+Rules-Requires-Root: no
+Build-Depends:
+ cmake,
+ debhelper-compat (= 13),
+ i3-wm,
+ libasound2-dev,
+ libcairo2-dev,
+ libcurl4-openssl-dev,
+ libjsoncpp-dev,
+ libmpdclient-dev,
+ libnl-genl-3-dev,
+ libpulse-dev,
+ libuv1-dev,
+ libxcb-composite0-dev,
+ libxcb-cursor-dev,
+ libxcb-damage0-dev,
+ libxcb-ewmh-dev,
+ libxcb-icccm4-dev,
+ libxcb-image0-dev,
+ libxcb-randr0-dev,
+ libxcb-render0-dev,
+ libxcb-sync-dev,
+ libxcb-util-dev,
+ libxcb-xkb-dev,
+ libxcb-xrm-dev,
+ libxcb1-dev,
+ pkgconf,
+ python3-sphinx,
+ python3-xcbgen,
+ xcb-proto,
+Standards-Version: 4.7.4
+Homepage: https://polybar.github.io/
+Vcs-Browser: https://gitlab.com/bitspur/misc/polybar-ubuntu
+Vcs-Git: https://gitlab.com/bitspur/misc/polybar-ubuntu.git
+
+Package: polybar
+Architecture: any
+Multi-Arch: foreign
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: fast and easy-to-use tool for creating status bars
+ Polybar aims to help users build beautiful and highly customizable status bars
+ for their desktop environment, without the need of having a black belt in
+ shell scripting.
+ .
+ It has built-in functionality to display information about the most commonly
+ used services, including:
+ .
+  * systray icons and window title;
+  * playback controls and status display for MPD;
+  * ALSA and PulseAudio volume controls;
+  * workspace and desktop panels for bspwm and i3, and a workspace module for
+    EWMH compliant window managers;
+  * keyboard layout and indicator status;
+  * CPU, memory, battery, backlight and network indicators;
+  * date and time labels, script execution and command output tailing;
+  * user-defined menu trees and inter-process messaging.

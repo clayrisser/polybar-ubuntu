@@ -1,0 +1,80 @@
+Description: Add missing <cstdint> includes
+ GCC 13 and later no longer pull <cstdint> in transitively through other
+ standard headers, so the fixed-width integer types polybar 3.7.2 uses in
+ these headers are undeclared and the build fails with
+ "'uint8_t' was not declared in this scope".
+ .
+ Debian carries the same fix as add_missing_cstdint_includes.patch; this is
+ an independent regeneration of it against the 3.7.2 release tarball.
+Bug: https://bugs.gentoo.org/937526
+Forwarded: https://bugs.gentoo.org/937526
+Last-Update: 2026-08-12
+--- a/include/ipc/decoder.hpp
++++ b/include/ipc/decoder.hpp
+@@ -4,6 +4,7 @@
+ #include "components/logger.hpp"
+ #include "errors.hpp"
+ #include "ipc/msg.hpp"
++#include <cstdint>
+ 
+ POLYBAR_NS
+ 
+--- a/include/ipc/encoder.hpp
++++ b/include/ipc/encoder.hpp
+@@ -3,6 +3,7 @@
+ #include "common.hpp"
+ #include "errors.hpp"
+ #include "ipc/msg.hpp"
++#include <cstdint>
+ 
+ POLYBAR_NS
+ 
+--- a/include/ipc/msg.hpp
++++ b/include/ipc/msg.hpp
+@@ -3,6 +3,7 @@
+ #include "common.hpp"
+ 
+ #include <array>
++#include <cstdint>
+ 
+ POLYBAR_NS
+ 
+--- a/include/utils/color.hpp
++++ b/include/utils/color.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cstdlib>
++#include <cstdint>
+ 
+ #include "common.hpp"
+ 
+--- a/include/utils/string.hpp
++++ b/include/utils/string.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <cstdint>
+ #include <sstream>
+ 
+ #include "common.hpp"
+--- a/src/ipc/encoder.cpp
++++ b/src/ipc/encoder.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <cassert>
+ #include <cstring>
++#include <cstdint>
+ 
+ POLYBAR_NS
+ 
+--- a/src/utils/color.cpp
++++ b/src/utils/color.cpp
+@@ -1,6 +1,7 @@
+ #include "utils/color.hpp"
+ 
+ #include <algorithm>
++#include <cstdint>
+ 
+ POLYBAR_NS
+ 
