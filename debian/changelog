@@ -1,0 +1,52 @@
+polybar (3.7.2-1) resolute; urgency=medium
+
+  * New upstream release (3.7.2), from 3.3.0
+  * Follow upstream to https://github.com/polybar/polybar; the jaagr
+    namespace this package built from was renamed years ago
+  * debian/control:
+    - Switch to debhelper-compat (= 13) and drop debian/compat
+    - Bump Standards-Version from 4.1.2 to 4.7.4
+    - Set Rules-Requires-Root: no
+    - Mark the binary package Multi-Arch: foreign
+    - Correct Section from the invalid universe/x11 to x11
+    - Stop listing -dev packages and python-xcbgen in the binary
+      package's Depends; runtime dependencies come from ${shlibs:Depends}
+    - Replace python-xcbgen with python3-xcbgen; the Python 2 package was
+      removed from the archive
+    - Add the build dependencies 3.7.2 needs that 3.3.0 did not:
+      libuv1-dev, libxcb-cursor-dev, libxcb-damage0-dev,
+      libxcb-render0-dev, libxcb-sync-dev and python3-sphinx
+    - Drop libiw-dev; upstream dropped the wireless-tools backend
+    - Replace pkg-config with pkgconf and the obsolete libxcb-util0-dev
+      with libxcb-util-dev
+    - Do not start the package synopsis with an article
+    - Point Homepage, Vcs-Browser and Vcs-Git at the current upstream and
+      at this packaging repository
+  * debian/rules:
+    - Use the cmake buildsystem with an out-of-tree build directory
+      instead of calling cmake and make by hand from
+      override_dh_auto_build, which bypassed dh's flag handling
+    - Enable all hardening build flags and reproducible=+fixfilepath
+    - Configure the feature flags explicitly rather than relying on
+      whatever cmake autodetects in the build chroot
+    - Exclude the example config from dh_compress
+    - Install upstream's CHANGELOG.md as the upstream changelog rather
+      than letting cmake drop it in the doc directory under a name Debian
+      does not recognise
+    - Drop DH_VERBOSE and the commented-out dh_make boilerplate
+  * debian/patches/add-missing-cstdint-includes.patch: add the <cstdint>
+    includes 3.7.2 needs to compile with GCC 13 and later. Debian carries
+    the same fix; without it the build fails with "'uint8_t' was not
+    declared in this scope"
+  * debian/watch: add a watch file tracking upstream release tarballs
+  * debian/gbp.conf: add git-buildpackage configuration
+  * debian/upstream/metadata: add upstream metadata
+  * debian/copyright: point at the current upstream and update years
+
+ -- Clay Risser <clay@clayrisser.com>  Wed, 12 Aug 2026 21:45:00 +0100
+
+polybar (3.3.0-1) bionic; urgency=medium
+
+  * Initial release
+
+ -- Jam Risser <jam@codejam.ninja>  Fri, 01 Mar 2019 02:47:54 -0500
